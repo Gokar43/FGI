@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز فجر الإسلام - حجز وصيانة الهواتف الذكية</title>
+    <meta name="description" content="النظام الذكي لحجز مواعيد وتتبع حالة الصيانة لدى مركز فجر الإسلام - قطع غيار أصلية وضمان معتمد.">
+    <link rel="icon" type="image/x-icon" href="logo.jpg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(-45deg, #1a237e, #283593, #0097a7, #1565c0);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            color: white;
+            padding-bottom: 60px;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .container-main { max-width: 700px; margin: 40px auto; padding: 0 15px; }
+        .fajr-nav { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; }
+        .nav-tab-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .nav-tab-btn.active, .nav-tab-btn:hover {
+            background: #00bcd4;
+            color: #1a237e;
+            border-color: #00bcd4;
+            box-shadow: 0 0 15px rgba(0, 188, 212, 0.5);
+        }
+        .section-box { display: none; }
+        .section-box.active-section { display: block; animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fajr-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+        .fajr-header {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .fajr-logo {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #00bcd4;
+            margin-bottom: 12px;
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.4);
+            display: inline-block;
+        }
+        .fajr-header h1 { font-size: 1.8rem; font-weight: 700; color: #00bcd4; margin: 5px 0; }
+        .trust-badges { display: flex; justify-content: center; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+        .badge-item {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-size: 0.78rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .form-section { padding: 25px; }
+        .form-label { margin-bottom: 6px; font-size: 0.95rem; font-weight: 600; }
+        .form-control, .form-select {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            padding: 11px 15px;
+            transition: all 0.3s ease;
+        }
+        .form-control:focus, .form-select:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #00bcd4;
+            color: white;
+            box-shadow: 0 0 10px rgba(0, 188, 212, 0.4);
+        }
+        .form-control::placeholder { color: rgba(255, 255, 255, 0.5); }
+        .form-select option { background-color: #1a237e; color: white; }
+        .btn-fajr {
+            background: linear-gradient(135deg, #00bcd4, #1a237e);
+            color: white;
+            border: none;
+            padding: 13px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 5px;
+        }
+        .btn-fajr:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(0, 188, 212, 0.6);
+        }
+        #responseMessage, #reviewResponseMessage {
+            margin-top: 15px;
+            border-radius: 12px;
+            padding: 15px;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+            font-size: 1.05rem;
+        }
+        .track-result-card {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid rgba(0, 188, 212, 0.3);
+            display: none;
+        }
+        .fajr-footer {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            color: #d1d5db;
+            border-radius: 0 0 25px 25px;
+        }
+        .maps-link { color: #00bcd4; text-decoration: none; font-weight: 600; margin-right: 5px; }
+        .floating-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 9999;
+        }
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .float-btn:hover { transform: scale(1.1) translateY(-3px); color: white; }
+        .btn-whatsapp { background-color: #25d366; }
+        .btn-phone { background-color: #0088cc; }
+        #addressContainer { display: none; }
+    </style>
+</head>
+
+<body>
+
+    <div class="container-main">
+        <div class="fajr-nav">
+            <button class="nav-tab-btn active" onclick="switchSection('bookingSection', this)"><i class="fas fa-calendar-check"></i> حجز صيانة</button>
+            <button class="nav-tab-btn" onclick="switchSection('trackSection', this)"><i class="fas fa-search"></i> تتبع جهازك</button>
+            <button class="nav-tab-btn" onclick="switchSection('reviewsSection', this)"><i class="fas fa-star"></i> أضف رأيك</button>
+        </div>
+
+        <div id="bookingSection" class="section-box active-section">
+            <div class="fajr-card">
+                <div class="fajr-header">
+                    <img src="logo.jpg" alt="FGI Logo" class="fajr-logo" onerror="this.src='https://via.placeholder.com/120?text=FGI';">
+                    <h1>مركز فجر الإسلام</h1>
+                    <div class="trust-badges">
+                        <span class="badge-item"><i class="fas fa-shield-alt text-info"></i> قطع غيار أصلية</span>
+                        <span class="badge-item"><i class="fas fa-bolt text-warning"></i> صيانة فورية</span>
+                        <span class="badge-item"><i class="fas fa-handshake text-success"></i> ضمان معتمد</span>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <form id="bookingForm" action="https://formspree.io/f/xwvgbrqz" method="POST" autocomplete="off">
+                        <div class="mb-3">
+                            <label class="form-label">اسم العميل</label>
+                            <input type="text" class="form-control" name="customer_name" id="customer_name" required placeholder="أحمد محمد...">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رقم الهاتف</label>
+                            <input type="tel" class="form-control" name="customer_phone" id="customer_phone" required placeholder="01xxxxxxxxx" pattern="^01[0125][0-9]{8}$">
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6 mb-3">
+                                <label class="form-label">ماركة الجهاز</label>
+                                <select class="form-select" name="device_brand" id="device_brand" required>
+                                    <option value="" disabled selected>اختر الماركة...</option>
+                                    <option value="Samsung">Samsung 📱</option>
+                                    <option value="OPPO">OPPO 🟢</option>
+                                    <option value="Redmi">Redmi 🔴</option>
+                                    <option value="Realme">Realme 💛</option>
+                                    <option value="iPhone">iPhone 🍏</option>
+                                    <option value="Infinix">Infinix ⚡</option>
+                                    <option value="TECNO">TECNO 🚀</option>
+                                    <option value="vivo">vivo 🔷</option>
+                                    <option value="Honor">Honor 🎖️</option>
+                                    <option value="Huawei">Huawei 🌸</option>
+                                    <option value="أخرى">ماركة أخرى 🛠️</option>
+                                </select>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <label class="form-label">موديل الجهاز</label>
+                                <input type="text" class="form-control" name="device_model" id="device_model" required placeholder="A54، 13 Pro...">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">وصف العطل</label>
+                            <textarea class="form-control" name="issue_description" id="issue_description" rows="3" required placeholder="تغيير شاشة، مشكلة في الشحن..."></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6 mb-3">
+                                <label class="form-label">الموعد المفضل (اضغط لاختيار التاريخ)</label>
+                                <input type="text" class="form-control bg-white text-dark fw-bold" name="preferred_date" id="preferred_date" required placeholder="اضغط لاختيار التاريخ..." readonly>
+                            </div>
+                            <div class="col-sm-6 mb-3">
+                                <label class="form-label">طريقة الاستلام</label>
+                                <select class="form-select" name="delivery_method" id="delivery_method">
+                                    <option value="تشريفنا في المركز 🏬">تشريفنا في المركز 🏬</option>
+                                    <option value="طلب مندوب للمنزل 🚚">طلب مندوب للمنزل 🚚</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3" id="addressContainer">
+                            <label class="form-label text-info"><i class="fas fa-map-marker-alt"></i> عنوان الاستلام التفصيلي أو الموقع:</label>
+                            <textarea class="form-control" name="customer_address" id="customer_address" rows="2" placeholder="المدينة، الحي، اسم الشارع، رقم العارضة، أو رابط الموقع (Google Maps)..."></textarea>
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="btn-fajr">حجز طلب الصيانة الآن 🚀</button>
+                    </form>
+                    <div id="responseMessage" class="alert"></div>
+                </div>
+
+                <div class="fajr-footer">
+                    <i class="fas fa-map-marker-alt text-danger"></i> مركز فجر الإسلام لخدمات الموبايل - مدينة العبور
+                    <a href="https://maps.app.goo.gl/9AESyTeAU7g3aLLd7" target="_blank" class="maps-link"><i class="fas fa-directions"></i> (الخريطة)</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="trackSection" class="section-box">
+            <div class="fajr-card">
+                <div class="fajr-header">
+                    <h1><i class="fas fa-search-dollar text-info"></i> تتبع حالة هاتفك</h1>
+                    <p class="text-white-50 m-0">ابحث برقم الهاتف لمعرفة مرحلة إصلاح جهازك فوراً</p>
+                </div>
+                <div class="form-section">
+                    <div class="mb-3">
+                        <label class="form-label">رقم الهاتف المسجل به الحجز</label>
+                        <input type="tel" class="form-control" id="track_phone" placeholder="أدخل رقم الهاتف (11 رقم)...">
+                    </div>
+                    <button type="button" id="trackBtn" class="btn-fajr">استعلام عن الحالة 🔍</button>
+
+                    <div id="trackResult" class="track-result-card">
+                        <h5 class="text-info fw-bold mb-3"><i class="fas fa-info-circle"></i> نتيجة البحث المباشر:</h5>
+                        <p><b>اسم العميل:</b> <span id="resName">-</span></p>
+                        <p><b>الجهاز:</b> <span id="resDevice">-</span></p>
+                        <p><b>طريقة الاستلام:</b> <span id="resDelivery">-</span></p>
+                        <p><b>العنوان:</b> <span id="resAddress">-</span></p>
+                        <p><b>حالة الصيانة:</b> <span id="resStatus" class="badge bg-warning text-dark p-2 fs-6">-</span></p>
+                    </div>
+                </div>
+                <div class="fajr-footer">
+                    <span>مركز فجر الإسلام - خدمة العملاء متاحة طوال أيام الأسبوع</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="reviewsSection" class="section-box">
+            <div class="fajr-card">
+                <div class="fajr-header">
+                    <h1><i class="fas fa-star text-warning"></i> رأيك يهمنا</h1>
+                    <p class="text-white-50 m-0">شاركنا تقييمك لخدمات الصيانة بالمركز</p>
+                </div>
+                <div class="form-section">
+                    <form id="reviewForm" action="https://formspree.io/f/xwvgbrqz" method="POST" autocomplete="off">
+                        <input type="hidden" name="form_type" value="تقييم جديد من عميل">
+                        <div class="mb-3">
+                            <label class="form-label">اسمك الكريم</label>
+                            <input type="text" class="form-control" name="reviewer_name" required placeholder="اسمك أو لقبك...">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">التقييم بالنجوم</label>
+                            <select class="form-select" name="rating_stars" required>
+                                <option value="⭐⭐⭐⭐⭐ (5/5 ممتاز جداً)">⭐⭐⭐⭐⭐ (5/5 ممتاز جداً)</option>
+                                <option value="⭐⭐⭐⭐ (4/5 جيد جداً)">⭐⭐⭐⭐ (4/5 جيد جداً)</option>
+                                <option value="⭐⭐⭐ (3/5 مقبول)">⭐⭐⭐ (3/5 مقبول)</option>
+                                <option value="⭐⭐ (2/5 سيء)">⭐⭐ (2/5 سيء)</option>
+                                <option value="⭐ (1/5 سيء جداً)">⭐ (1/5 سيء جداً)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رأيك أو تعليقك</label>
+                            <textarea class="form-control" name="reviewer_comment" rows="4" required placeholder="اكتب تجربتك مع خدمة الصيانة في المركز..."></textarea>
+                        </div>
+                        <button type="submit" id="reviewBtn" class="btn-fajr">إرسال التقييم 🌟</button>
+                    </form>
+                    <div id="reviewResponseMessage" class="alert"></div>
+                </div>
+                <div class="fajr-footer">
+                    <span>شكراً لثقتكم ومساعدتنا على تحسين خدماتنا دائماً</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-buttons">
+        <a href="https://wa.me/201100070768" target="_blank" class="float-btn btn-whatsapp" title="تواصل عبر واتساب">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="tel:+201100070768" class="float-btn btn-phone" title="اتصال مباشر">
+            <i class="fas fa-mobile-alt"></i>
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ar.js"></script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, set, get, child } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDZ8FADAopi6NA3rOALzwVvmembf7xBxo8",
+            authDomain: "fajr-islam-repair.firebaseapp.com",
+            databaseURL: "https://fajr-islam-repair-default-rtdb.firebaseio.com",
+            projectId: "fajr-islam-repair",
+            storageBucket: "fajr-islam-repair.appspot.com",
+            messagingSenderId: "105432857742",
+            appId: "1:105432857742:web:0e49db124c1f5c8f72dddf"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        flatpickr("#preferred_date", {
+            locale: "ar",
+            dateFormat: "Y-m-d",
+            minDate: "today",
+            allowInput: false,
+            clickOpens: true,
+            disableMobile: "true"
+        });
+
+        const deliverySelect = document.getElementById('delivery_method');
+        const addressContainer = document.getElementById('addressContainer');
+        const addressInput = document.getElementById('customer_address');
+
+        deliverySelect.addEventListener('change', function() {
+            if (this.value.includes('مندوب')) {
+                addressContainer.style.display = 'block';
+                addressInput.setAttribute('required', 'true');
+            } else {
+                addressContainer.style.display = 'none';
+                addressInput.removeAttribute('required');
+                addressInput.value = '';
+            }
+        });
+
+        const bookingForm = document.getElementById('bookingForm');
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            var phone = document.getElementById('customer_phone').value;
+            var name = document.getElementById('customer_name').value;
+            var brand = document.getElementById('device_brand').value;
+            var model = document.getElementById('device_model').value;
+            var issue = document.getElementById('issue_description').value;
+            var date = document.getElementById('preferred_date').value;
+            var delivery = deliverySelect.value;
+            var address = addressInput.value || 'استلام بالمركز';
+            
+            var msgDiv = document.getElementById('responseMessage');
+            var submitBtn = document.getElementById('submitBtn');
+            
+            var phoneRegex = /^01[0125][0-9]{8}$/;
+            if (!phoneRegex.test(phone)) {
+                msgDiv.className = "alert alert-danger";
+                msgDiv.innerText = "❌ يرجى إدخال رقم هاتف صحيح (11 رقم يبدأ بـ 01)";
+                msgDiv.style.display = "block";
+                return;
+            }
+
+            if (!date) {
+                msgDiv.className = "alert alert-danger";
+                msgDiv.innerText = "❌ يرجى اختيار تاريخ الحجز أولاً";
+                msgDiv.style.display = "block";
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "جاري إرسال الطلب... ⏳";
+
+            const deviceDataRef = ref(db, 'devices/' + phone);
+            set(deviceDataRef, {
+                customer_name: name,
+                customer_phone: phone,
+                device_brand: brand,
+                device_model: model,
+                issue_description: issue,
+                preferred_date: date,
+                delivery_method: delivery,
+                customer_address: address,
+                status: "تحت التشخيص والصيانة ⚙️ (حجز جديد)",
+                timestamp: new Date().toISOString()
+            }).then(() => {
+                var formData = new FormData(bookingForm);
+                return fetch(bookingForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+            }).then(response => {
+                msgDiv.className = "alert alert-success";
+                msgDiv.innerHTML = "✅ <b>تم الحجز بنجاح!</b><br>وسوف يتواصل معك مركز فجر الإسلام قريباً.";
+                msgDiv.style.display = "block";
+                bookingForm.reset();
+                addressContainer.style.display = 'none';
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = "حجز طلب الصيانة الآن 🚀";
+            }).catch(error => {
+                console.error(error);
+                msgDiv.className = "alert alert-danger";
+                msgDiv.innerText = "❌ حدث خطأ أثناء الحجز، يرجى المحاولة مرة أخرى.";
+                msgDiv.style.display = "block";
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = "حجز طلب الصيانة الآن 🚀";
+            });
+        });
+
+        const trackButton = document.getElementById('trackBtn');
+        if (trackButton) {
+            trackButton.addEventListener('click', function() {
+                var phoneInput = document.getElementById('track_phone');
+                var phone = phoneInput.value.trim();
+                var resultCard = document.getElementById('trackResult');
+                
+                if (phone.length < 11) {
+                    alert('الرجاء إدخال رقم هاتف صحيح مكون من 11 رقماً');
+                    resultCard.style.display = "none";
+                    return;
+                }
+                
+                const dbRef = ref(db);
+                get(child(dbRef, "devices/" + phone)).then((snapshot) => {
+                    if (snapshot.exists()) {
+                        const data = snapshot.val();
+                        document.getElementById('resName').innerText = data.customer_name || 'عميل فجر الإسلام';
+                        document.getElementById('resDevice').innerText = (data.device_brand || '') + ' ' + (data.device_model || '');
+                        document.getElementById('resDelivery').innerText = data.delivery_method || 'تشريفنا في المركز';
+                        document.getElementById('resAddress').innerText = data.customer_address || 'لا يوجد';
+                        document.getElementById('resStatus').innerText = data.status || 'تحت التشخيص والصيانة ⚙️';
+                        resultCard.style.display = "block";
+                    } else {
+                        alert('عذراً، لا يوجد جهاز مسجل بهذا الرقم حالياً.');
+                        resultCard.style.display = "none";
+                    }
+                }).catch((error) => {
+                    console.error(error);
+                    alert('حدث خطأ أثناء الاتصال بقاعدة البيانات.');
+                });
+            });
+        }
+    </script>
+    <script>
+        function switchSection(sectionId, btnElement) {
+            document.querySelectorAll('.section-box').forEach(sec => sec.classList.remove('active-section'));
+            document.querySelectorAll('.nav-tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active-section');
+            btnElement.classList.add('active');
+        }
+
+        document.getElementById('customer_phone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        document.getElementById('track_phone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+    </script>
+</body>
+
+</html>
